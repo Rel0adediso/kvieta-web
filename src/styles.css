@@ -1219,6 +1219,14 @@
   }
 }
 
+.home-page :is(h2[id], a, button, summary) {
+  scroll-margin-top: 8rem;
+}
+
+.home-page #home-contents {
+  scroll-margin-top: 4rem;
+}
+
 @utility prose-kvieta {
   color: var(--color-muted-foreground);
   max-width: 68ch;
