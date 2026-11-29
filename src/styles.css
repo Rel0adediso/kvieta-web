@@ -418,11 +418,13 @@
 }
 
 .faq-page details:first-child {
-  border-radius: 16px 16px 0 0;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
 }
 
 .faq-page details:last-child {
-  border-radius: 0 0 16px 16px;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
 }
 
 .roadmap-page .kvieta-card {
