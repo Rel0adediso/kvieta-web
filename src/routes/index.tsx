@@ -509,6 +509,7 @@ function Home() {
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
                 to="/download"
+                  hash="android"
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[9px] bg-primary px-5 py-3 font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary-hover"
               >
                 <Download aria-hidden="true" className="size-4" />

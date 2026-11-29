@@ -98,6 +98,29 @@ function GuideArticlePage() {
   const prev = index > 0 ? guideArticles[index - 1] : null;
   const next = index < guideArticles.length - 1 ? guideArticles[index + 1] : null;
 
+  const contents = (
+    <nav
+      aria-label={t("On this page")}
+      className="article-aside rounded-[18px] border border-border bg-surface p-5"
+    >
+      <h2 className="text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+        {t(" On this page ")}
+      </h2>
+      <ul className="mt-3 space-y-1.5">
+        {article.sections.map((s) => (
+          <li key={s.id}>
+            <a
+              href={`#${s.id}`}
+              className="flex min-h-11 items-center rounded-md py-2 text-[0.93rem] text-muted-foreground hover:text-foreground"
+            >
+              {t(s.heading)}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+
   return (
     <main id="main" className="interior-page article-page">
       <div className="article-hero border-b border-border">
@@ -131,11 +154,12 @@ function GuideArticlePage() {
         </div>
       </div>
 
-      <div className="shell grid gap-10 py-12 md:py-16 lg:grid-cols-[minmax(0,3fr)_minmax(0,1fr)] lg:gap-14">
+      <div className="shell pt-6 lg:hidden">{contents}</div>
+      <div className="shell grid gap-10 py-8 md:py-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,1fr)] lg:gap-14 lg:py-16">
         <article className="prose-kvieta">
           {article.sections.map((section) => (
             <section key={section.id} aria-labelledby={section.id}>
-              <h2 id={section.id}>{t(section.heading)}</h2>
+              <h2 id={section.id} tabIndex={-1}>{t(section.heading)}</h2>
               {section.blocks.map((block, i) => {
                 if (block.type === "p") return <p key={i}>{t(block.text)}</p>;
                 if (block.type === "ul")
@@ -178,30 +202,11 @@ function GuideArticlePage() {
         </article>
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
-          <nav
-            aria-label={t("On this page")}
-            className="article-aside rounded-[18px] border border-border bg-surface p-5"
-          >
-            <h2 className="text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-              {t(" On this page ")}
-            </h2>
-            <ul className="mt-3 space-y-1.5">
-              {article.sections.map((s) => (
-                <li key={s.id}>
-                  <a
-                    href={`#${s.id}`}
-                    className="block py-1 text-[0.93rem] text-muted-foreground hover:text-foreground"
-                  >
-                    {t(s.heading)}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <div className="hidden lg:block">{contents}</div>
 
           <nav
             aria-label={t("Other guide articles")}
-            className="article-aside mt-4 rounded-[18px] border border-border bg-surface p-5"
+            className="article-aside rounded-[18px] border border-border bg-surface p-5 lg:mt-4"
           >
             <h2 className="text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
               {t(" All articles ")}

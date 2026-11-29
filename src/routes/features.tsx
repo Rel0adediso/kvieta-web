@@ -32,7 +32,7 @@ function FeaturesPage() {
       <Section>
         <nav aria-label={t("Feature categories")} className="feature-nav mb-14">
           <ul className="flex flex-wrap gap-2">
-            {featureGroups.map((g) => (
+            {[...featureGroups, { id: "compare-heading", title: " Comparing the three modes " }].map((g) => (
               <li key={g.id}>
                 <a
                   href={`#${g.id}`}
@@ -50,11 +50,12 @@ function FeaturesPage() {
             <article
               key={group.id}
               id={group.id}
-              className="feature-row grid scroll-mt-24 items-center gap-8 md:grid-cols-2 md:gap-14"
+              tabIndex={-1}
+              aria-labelledby={`${group.id}-heading`}
+              className="feature-row grid items-center gap-8 md:grid-cols-2 md:gap-14"
             >
               <div className={i % 2 === 1 ? "md:order-2" : undefined}>
-                <span className="feature-index">0{i + 1}</span>
-                <h2 className="mt-5 text-[clamp(1.6rem,3vw,2.4rem)] leading-tight font-semibold">
+                <h2 id={`${group.id}-heading`} className="text-[clamp(1.6rem,3vw,2.4rem)] leading-tight font-semibold">
                   {t(group.title)}
                 </h2>
                 <p className="mt-3 max-w-[56ch] text-muted-foreground">
@@ -97,7 +98,7 @@ function FeaturesPage() {
       </Section>
 
       <Section className="border-t border-border bg-surface" labelledBy="compare-heading">
-        <h2 id="compare-heading" className="text-[clamp(1.5rem,3.2vw,2rem)] font-semibold">
+        <h2 id="compare-heading" tabIndex={-1} className="text-[clamp(1.5rem,3.2vw,2rem)] font-semibold">
           {t(" Comparing the three modes ")}
         </h2>
         <p className="mt-3 max-w-[62ch] text-muted-foreground">

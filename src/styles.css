@@ -298,9 +298,6 @@
 }
 
 .feature-nav {
-  position: sticky;
-  z-index: 20;
-  top: 4.7rem;
   border: 1px solid var(--border);
   border-radius: 18px;
   background: color-mix(in srgb, var(--surface-raised) 88%, transparent);
@@ -309,11 +306,21 @@
   backdrop-filter: blur(18px);
 }
 
-.feature-index {
-  color: var(--primary);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+.feature-row,
+#compare-heading {
+  scroll-margin-top: 6rem;
+}
+
+@media (min-width: 1024px) and (min-height: 640px) {
+  .feature-nav {
+    position: sticky;
+    z-index: 20;
+    top: 4.7rem;
+  }
+
+  .feature-row {
+    scroll-margin-top: 17rem;
+  }
 }
 
 .feature-card {

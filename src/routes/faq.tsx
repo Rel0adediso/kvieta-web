@@ -64,6 +64,7 @@ function FaqPage() {
                 <section
                   key={category}
                   id={category.toLowerCase()}
+                  tabIndex={-1}
                   className="scroll-mt-24"
                   aria-labelledby={`h-${category.toLowerCase()}`}
                 >

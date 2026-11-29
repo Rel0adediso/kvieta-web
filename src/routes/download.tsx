@@ -5,7 +5,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Download, ExternalLink, Smartphone } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { Card, ExternalA, Note, PageHeader, Section, TextLink } from "@/components/kvieta-ui";
+import { buttonClass, Card, ExternalA, Note, PageHeader, Section, TextLink } from "@/components/kvieta-ui";
 import { links, releaseConfig as defaultReleaseConfig, mobileReleaseConfig } from "@/lib/site";
 import { useLatestRelease } from "@/components/use-latest-release";
 
@@ -41,16 +41,25 @@ function DownloadPage() {
           `Download Kvieta ${releaseConfig.version} for Windows or the Kvieta Mobil ${mobileReleaseConfig.version} preview for Android. Both are free and open source, with no account required.`,
           `Windows için Kvieta ${releaseConfig.version} veya Android için Kvieta Mobil ${mobileReleaseConfig.version} önizlemesini indirin. İkisi de ücretsiz, açık kaynaklı ve hesapsız çalışır.`,
         )}
-      />
+      >
+        <a href="#windows" className={buttonClass("secondary")}>
+          <Download aria-hidden="true" className="size-4" />
+          Windows
+        </a>
+        <a href="#android" className={buttonClass("secondary")}>
+          <Smartphone aria-hidden="true" className="size-4" />
+          Android
+        </a>
+      </PageHeader>
 
       <Section>
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-12">
           <div className="space-y-8">
             <Card className="download-primary">
               <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface px-3 py-1 text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-foreground">
+                <h2 id="windows" tabIndex={-1} className="inline-flex scroll-mt-24 items-center gap-2 rounded-full border border-border-strong bg-surface px-3 py-1 text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-foreground">
                   {t("Windows Desktop App", "Windows Masaüstü Uygulaması")}
-                </span>
+                </h2>
                 <span className="text-[0.82rem] font-medium text-muted-foreground">
                   {t("Primary application", "Ana uygulama")}
                 </span>
@@ -148,7 +157,7 @@ function DownloadPage() {
               </div>
 
               <div className="mt-4">
-                <h2 className="text-[1.4rem] font-semibold tracking-tight">
+                <h2 id="android" tabIndex={-1} className="scroll-mt-24 text-[1.4rem] font-semibold tracking-tight">
                   {t("Kvieta Mobil (Android)", "Android için Kvieta Mobil")}
                 </h2>
                 <p className="mt-2 text-[0.96rem] leading-relaxed text-muted-foreground">
