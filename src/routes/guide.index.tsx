@@ -1,4 +1,5 @@
 import { useText } from "@/components/use-text";
+import { useLanguage } from "@/components/language";
 import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
@@ -6,7 +7,7 @@ import { Search } from "lucide-react";
 
 import { Card, ExternalA, PageHeader, Section } from "@/components/kvieta-ui";
 import { guideArticles, guideCategories } from "@/content/guide";
-import { faqs } from "@/content/faq";
+import { faqQuestionId, faqs } from "@/content/faq";
 import { links, releaseConfig } from "@/lib/site";
 
 export const Route = createFileRoute("/guide/")({
@@ -21,22 +22,23 @@ export const Route = createFileRoute("/guide/")({
 
 function GuideIndex() {
   const t = useText();
+  const { language } = useLanguage();
   const [query, setQuery] = useState("");
-  const q = query.trim().toLocaleLowerCase("tr");
+  const q = query.trim().toLocaleLowerCase(language);
 
   const results = useMemo(() => {
     if (!q) return null;
     const articles = guideArticles
       .filter(
         (a) =>
-          t(a.title).toLocaleLowerCase("tr").includes(q) ||
-          t(a.summary).toLocaleLowerCase("tr").includes(q) ||
+          t(a.title).toLocaleLowerCase(language).includes(q) ||
+          t(a.summary).toLocaleLowerCase(language).includes(q) ||
           a.sections.some(
             (s) =>
-              t(s.heading).toLocaleLowerCase("tr").includes(q) ||
+              t(s.heading).toLocaleLowerCase(language).includes(q) ||
               s.blocks.some((b) =>
                 ("text" in b ? t(b.text) : b.items.map(t).join(" "))
-                  .toLocaleLowerCase("tr")
+                  .toLocaleLowerCase(language)
                   .includes(q),
               ),
           ),
@@ -46,13 +48,13 @@ function GuideIndex() {
     const faqMatches = faqs
       .filter(
         (f) =>
-          t(f.question).toLocaleLowerCase("tr").includes(q) ||
-          t(f.answer).toLocaleLowerCase("tr").includes(q),
+          t(f.question).toLocaleLowerCase(language).includes(q) ||
+          t(f.answer).toLocaleLowerCase(language).includes(q),
       )
-      .map((f) => ({ kind: "FAQ" as const, title: f.question, summary: f.answer, slug: f.id }));
+      .map((f) => ({ kind: "FAQ" as const, title: f.question, summary: f.answer, slug: faqQuestionId(f) }));
 
     return [...articles, ...faqMatches];
-  }, [q, t]);
+  }, [language, q, t]);
 
   return (
     <main id="main" className="interior-page guide-page">

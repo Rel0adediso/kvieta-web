@@ -1,10 +1,11 @@
 import { useText } from "@/components/use-text";
 import { releaseConfig } from "@/lib/site";
 import { pageHead } from "@/lib/seo";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useLocation } from "@tanstack/react-router";
+import { useEffect } from "react";
 
 import { PageHeader, Section, TextLink } from "@/components/kvieta-ui";
-import { faqs } from "@/content/faq";
+import { faqQuestionId, faqs } from "@/content/faq";
 
 const categories = ["Basics", "Modes", "Privacy", "Installing", "Support"] as const;
 
@@ -20,6 +21,11 @@ export const Route = createFileRoute("/faq")({
 
 function FaqPage() {
   const t = useText();
+  const hash = useLocation({ select: (location) => location.hash });
+  useEffect(() => {
+    const target = document.getElementById(hash);
+    if (target instanceof HTMLDetailsElement) target.open = true;
+  }, [hash]);
   return (
     <main id="main" className="interior-page faq-page">
       <PageHeader
@@ -66,7 +72,7 @@ function FaqPage() {
                   </h2>
                   <div className="mt-4 divide-y divide-border">
                     {items.map((faq) => (
-                      <details key={faq.id} id={faq.id} className="group scroll-mt-24 py-1">
+                      <details key={faq.id} id={faqQuestionId(faq)} className="group scroll-mt-24 py-1">
                         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-3 font-medium">
                           {t(faq.question)}
                           <span

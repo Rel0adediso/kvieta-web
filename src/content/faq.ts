@@ -7,6 +7,10 @@ export type FaqItem = {
   category: "Basics" | "Modes" | "Privacy" | "Installing" | "Support";
 };
 
+export function faqQuestionId(faq: FaqItem) {
+  return faq.id === faq.category.toLowerCase() ? `question-${faq.id}` : faq.id;
+}
+
 export const faqs: FaqItem[] = [
   {
     id: "what-is-kvieta",
