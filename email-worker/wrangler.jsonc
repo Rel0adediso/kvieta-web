@@ -1,0 +1,19 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "kvieta-inbox-receiver",
+  "main": "index.ts",
+  "compatibility_date": "2026-09-12",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "ai": { "binding": "AI" },
+  "secrets": { "required": ["SUPPORT_TO", "INBOX_ENCRYPTION_KEY"] },
+  "d1_databases": [
+    {
+      "binding": "INBOX_DB",
+      "database_name": "kvieta-inbox",
+      "database_id": "b1a58922-ff4e-4067-8299-0cecc585a6f7",
+      "migrations_dir": "../migrations",
+    },
+  ],
+  "observability": { "enabled": false },
+}
