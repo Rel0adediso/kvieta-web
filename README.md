@@ -34,6 +34,8 @@ software and unsigned Windows packages.
 - **Kvieta for Windows (v1.0.1)**: The primary Windows desktop application. It includes verified updates, Guardian protection, offline installer repair, and encrypted manager phone connections. Existing manager phones need to be paired again after updating.
 - **Kvieta Mobil (Alpha 1.4)**: The Android companion application. Features instant push notifications (FCM), zero-cost in-app update checks, remote PC locking and pause, biometric or PIN extra-time approval, and live daily usage observation.
 
+You can also install Kvieta for Windows with `winget install kvieta`.
+
 The Windows package is intentionally unsigned, so Windows SmartScreen may show
 an unknown-publisher warning. Checksums and the release manifest are published
 with the installer on the [Windows release page](https://github.com/Rel0adediso/Kvieta-app/releases/latest).

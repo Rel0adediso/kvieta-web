@@ -114,6 +114,18 @@ function DownloadPage() {
                 </a>
               </div>
 
+              <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
+                <p>
+                  {t(
+                    "You can also install Kvieta with WinGet.",
+                    "Kvieta’yı WinGet ile de yükleyebilirsiniz.",
+                  )}
+                </p>
+                <code className="rounded-md border border-border-strong bg-surface px-2.5 py-1 text-foreground">
+                  winget install kvieta
+                </code>
+              </div>
+
               <p className="mt-4 text-[0.9rem] text-muted-foreground">
                 {t(" If the download did not start, use the")}
                 {t(" ")}
