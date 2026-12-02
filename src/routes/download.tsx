@@ -2,7 +2,7 @@ import { useText } from "@/components/use-text";
 import { useLanguage } from "@/components/language";
 import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
-import { Download, ExternalLink, Smartphone } from "lucide-react";
+import { Copy, Download, ExternalLink, Smartphone } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { buttonClass, Card, ExternalA, Note, PageHeader, Section, TextLink } from "@/components/kvieta-ui";
@@ -19,6 +19,8 @@ export const Route = createFileRoute("/download")({
   component: DownloadPage,
 });
 
+const wingetCommand = "winget install kvieta";
+
 function DownloadPage() {
   const text = useText();
   const { language } = useLanguage();
@@ -26,11 +28,21 @@ function DownloadPage() {
 
   const releaseConfig = useLatestRelease();
   const [nonWindows, setNonWindows] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
 
   useEffect(() => {
     const ua = navigator.userAgent;
     setNonWindows(!/Windows/i.test(ua));
   }, []);
+
+  async function copyWingetCommand() {
+    try {
+      await navigator.clipboard.writeText(wingetCommand);
+      setCopyStatus("copied");
+    } catch {
+      setCopyStatus("failed");
+    }
+  }
 
   return (
     <main id="main" className="interior-page download-page">
@@ -121,9 +133,19 @@ function DownloadPage() {
                     "Kvieta’yı WinGet ile de yükleyebilirsiniz.",
                   )}
                 </p>
-                <code className="rounded-md border border-border-strong bg-surface px-2.5 py-1 text-foreground">
-                  winget install kvieta
-                </code>
+                <button
+                  type="button"
+                  className={buttonClass("secondary")}
+                  aria-label={t(`Copy ${wingetCommand}`, `${wingetCommand} komutunu kopyala`)}
+                  onClick={copyWingetCommand}
+                >
+                  <code>{wingetCommand}</code>
+                  <Copy aria-hidden="true" className="size-4 shrink-0" />
+                </button>
+                <span role="status">
+                  {copyStatus === "copied" && t("Copied!", "Kopyalandı!")}
+                  {copyStatus === "failed" && t("Could not copy.", "Kopyalanamadı.")}
+                </span>
               </div>
 
               <p className="mt-4 text-[0.9rem] text-muted-foreground">
